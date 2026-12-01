@@ -2,6 +2,14 @@
 
 This model predicts a bit's damage at every second of a run from the three input features. It is strictly causal: the prediction at step t uses only inputs at steps ≤ t, and never the run length.
 
+## Repository layout
+
+- **`model_code/`:** the model (`product.py`), loading and saving, data loading, CV and metrics.
+- **`trained_model/`:** the saved parameters (`final.npz`) and a record of the final fit (`final_fit.json`).
+- **`results/`:** the frozen CV folds and this model's held-out CV predictions.
+- **`scripts/`:** make the folds, run CV and train the final model.
+- **`predict.py`:** inference.
+
 ## Setup
 
 Requires Python 3.12.
@@ -14,7 +22,7 @@ env/bin/pip install -r requirements.txt
 ## Inference
 
 ```bash
-env/bin/python predict.py INPUT.npz OUTPUT.npz          # uses models/final.npz
+env/bin/python predict.py INPUT.npz OUTPUT.npz          # uses trained_model/final.npz
 ```
 
 - **`INPUT.npz`:** one `(T, 3)` array per run, in the same format and feature order as the provided `inputs.npz`.
@@ -24,8 +32,8 @@ env/bin/python predict.py INPUT.npz OUTPUT.npz          # uses models/final.npz
 From Python:
 
 ```python
-from damage.models.base import load_model
-model = load_model("models/final.npz")
+from model_code.base import load_model
+model = load_model("trained_model/final.npz")
 curve = model.predict(x)        # x: (T, 3) array -> (T,) damage curve
 ```
 
@@ -41,7 +49,7 @@ curve = model.predict(x)        # x: (T, 3) array -> (T,) damage curve
   - **Final model:** an average of 5 seeds, fitted on all 87 runs.
 - **Prediction:** look up each second's rate, take a running sum, apply g and clip to [0, 1].
 
-The code is in `damage/models/product.py`.
+The code is in `model_code/product.py`.
 
 ## Results
 
@@ -53,7 +61,7 @@ These come from run-level 5-fold CV repeated 3 times: whole runs are held out, n
 | CV final-damage MAE | 0.0159 ± 0.0018 |
 | In-sample final MSE (all 87 runs) | 2.2e-5 |
 
-Per-run held-out predictions are in `results/product/real_final.json`. The final fit's λ, inner-CV scores and in-sample predictions are in `models/final_fit.json`.
+Per-run held-out predictions are in `results/product/real_final.json`. The final fit's λ, inner-CV scores and in-sample predictions are in `trained_model/final_fit.json`.
 
 ## Reproducing
 
@@ -62,5 +70,5 @@ Place the provided `inputs.npz` and `final_damage.json` in `data/`. Then:
 ```bash
 env/bin/python scripts/prepare.py              # CV folds -> results/folds.json (already included)
 env/bin/python scripts/cv.py --jobs 5          # CV -> results/product/real_final.json (~10 min)
-env/bin/python scripts/train_final.py          # fit on all runs -> models/final.npz (~2 min)
+env/bin/python scripts/train_final.py          # fit on all runs -> trained_model/final.npz (~2 min)
 ```

@@ -1,4 +1,7 @@
-"""Model lookup by module name: damage.models.<name> defines Model and VARIANTS."""
+"""Drill bit damage model code.
+
+Model lookup by module name: model_code.<name> defines Model and VARIANTS.
+"""
 from __future__ import annotations
 
 import importlib
@@ -18,7 +21,7 @@ def set_threads(default: int = 3) -> int:
 
 
 def get_module(name: str):
-    return importlib.import_module(f"damage.models.{name}")
+    return importlib.import_module(f"model_code.{name}")
 
 
 def variants(name: str) -> dict[str, dict]:

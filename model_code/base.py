@@ -1,6 +1,6 @@
 """Shared model interface.
 
-Every model module in damage/models/ must define:
+Every model module in model_code/ must define:
 
 - `Model`: a subclass of DamageModel.
 - `VARIANTS`: {variant_name: config dict}. `Model(**config)` builds that variant.
@@ -17,7 +17,7 @@ import numpy as np
 
 
 class DamageModel:
-    module_name: str = ""  # set automatically by damage.models.build
+    module_name: str = ""  # set automatically by model_code.build
 
     def __init__(self, **config):
         self.config = config
@@ -53,7 +53,7 @@ class DamageModel:
 
 
 def load_model(path: str | Path) -> DamageModel:
-    from damage.models import get_module
+    from model_code import get_module
 
     with np.load(path, allow_pickle=False) as f:
         meta = json.loads(str(f["__meta__"]))

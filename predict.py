@@ -1,6 +1,6 @@
 """Inference: per-step damage for every run in an NPZ.
 
-    python predict.py INPUT.npz OUTPUT.npz [--model models/final.npz]
+    python predict.py INPUT.npz OUTPUT.npz [--model trained_model/final.npz]
 
 INPUT.npz: one (T, 3) array per run (same format and feature order as
 data/inputs.npz). OUTPUT.npz: one (T,) float64 array per run with the same keys,
@@ -15,15 +15,15 @@ sys.path.insert(0, str(ROOT))
 
 import numpy as np  # noqa: E402
 
-from damage.models import set_threads  # noqa: E402
-from damage.models.base import load_model  # noqa: E402
+from model_code import set_threads  # noqa: E402
+from model_code.base import load_model  # noqa: E402
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("input")
     ap.add_argument("output")
-    ap.add_argument("--model", default=str(ROOT / "models" / "final.npz"))
+    ap.add_argument("--model", default=str(ROOT / "trained_model" / "final.npz"))
     args = ap.parse_args()
 
     set_threads()

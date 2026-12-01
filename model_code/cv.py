@@ -1,7 +1,7 @@
 """Run-level cross-validation: whole runs are held out, never parts of a run.
 
 The model is fit on the frozen train runs of each split (results/folds.json) and
-scored on that split's held-out runs. Metrics: damage.metrics.
+scored on that split's held-out runs. Metrics: model_code.metrics.
 """
 from __future__ import annotations
 
@@ -12,8 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
-from damage import metrics
-from damage.models import build, set_threads
+from model_code import metrics
+from model_code import build, set_threads
 
 _W = {}  # per-process data for workers
 

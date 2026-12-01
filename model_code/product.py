@@ -25,7 +25,7 @@ import torch
 from scipy.optimize import minimize
 from torch import nn
 
-from damage.models.base import DamageModel
+from model_code.base import DamageModel
 
 SAT = 0.999  # labels at or above this are treated as saturated (damage = 1)
 KNOTS = (0.0, 0.1, 0.2, 0.35, 0.5, 0.7, 0.9, 1.2, 1.6)  # link g knots in exposure units

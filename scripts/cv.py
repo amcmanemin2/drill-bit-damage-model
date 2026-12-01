@@ -11,9 +11,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from damage.cv import run_cv, write_json  # noqa: E402
-from damage.data import RESULTS_DIR, load_folds, load_labels, load_runs  # noqa: E402
-from damage.models import set_threads  # noqa: E402
+from model_code.cv import run_cv, write_json  # noqa: E402
+from model_code.data import RESULTS_DIR, load_folds, load_labels, load_runs  # noqa: E402
+from model_code import set_threads  # noqa: E402
 
 MODEL, VARIANT = "product", "final"
 

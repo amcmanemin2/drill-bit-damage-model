@@ -2,7 +2,7 @@
 
     python scripts/train_final.py
 
-Writes models/final.npz and models/final_fit.json (chosen lambda, inner-CV
+Writes trained_model/final.npz and trained_model/final_fit.json (chosen lambda, inner-CV
 scores, in-sample final-damage metrics).
 """
 import argparse
@@ -16,16 +16,16 @@ sys.path.insert(0, str(ROOT))
 
 import numpy as np  # noqa: E402
 
-from damage.data import load_dataset  # noqa: E402
-from damage.metrics import final_mae, final_mse  # noqa: E402
-from damage.models import build, set_threads  # noqa: E402
+from model_code.data import load_dataset  # noqa: E402
+from model_code.metrics import final_mae, final_mse  # noqa: E402
+from model_code import build, set_threads  # noqa: E402
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="product")
     ap.add_argument("--variant", default="final")
-    ap.add_argument("--out", default=str(ROOT / "models" / "final.npz"))
+    ap.add_argument("--out", default=str(ROOT / "trained_model" / "final.npz"))
     args = ap.parse_args()
 
     set_threads()
