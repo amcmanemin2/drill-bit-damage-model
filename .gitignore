@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.DS_Store
+# provided inputs: not included; place inputs.npz and final_damage.json in data/
+data
